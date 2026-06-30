@@ -1,6 +1,6 @@
 # ¡Hola! Soy Yeei Salazar 👋
 
-### Desarrolladora Web | PWA Builder | Soluciones digitales para proyectos reales
+### Full Stack Developer | AI Integration | LLMs · React · Next.js · Python · Soluciones digitales para proyectos reales
 
 Construyo sitios y aplicaciones pensadas para resolver necesidades concretas: registro de ventas, formación online,
 contacto directo, carritos de solicitud, despliegues web y experiencias móviles instalables.
