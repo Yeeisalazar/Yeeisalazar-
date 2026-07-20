@@ -12,17 +12,78 @@ Actualmente desarrollo con JavaScript y TypeScript, React, Next.js, Supabase, Po
 
 ## Proyectos destacados
 
-### 🩺 Ronda — Asistente para visitas domiciliarias
+### 🍽️ LUA POS — Plataforma integral para restaurantes
 
-Asistente pensado para TENS y equipos de atención domiciliaria. Permite registrar durante la visita los datos necesarios y generar al final un informe ordenado, listo para copiar en SAC, el sistema utilizado para el registro de pacientes.
+Mi proyecto más grande: un sistema POS multiempresa que conecta la operación completa de un restaurante, desde la toma del pedido hasta el cierre de caja y el análisis del negocio.
 
-**Problema que resuelve:** evita tomar apuntes en papel y volver a transcribir la misma información al regresar, reduciendo trabajo administrativo y omisiones.
+**Problema que resuelve:** evita administrar pedidos, cocina, cobros e inventario en herramientas separadas. Cada rol trabaja en su propia vista y la información avanza por un flujo operativo común.
 
-**Flujo:** visita domiciliaria → registro guiado → revisión de datos → informe estructurado para SAC.
+- Toma de pedidos por mesa, retiro o despacho desde la vista de garzón.
+- Gestión de cocina con estados pendiente, en preparación y listo.
+- Módulo de retiro y entrega de pedidos.
+- Apertura, cobro, emisión de tickets, cierre y cuadratura de caja.
+- Inventario de insumos, recetas y alertas de stock bajo.
+- Menú editable y carta digital mediante código QR.
+- Usuarios con roles de administración, garzón, cocina y caja.
+- Administración multiempresa y configuración por negocio.
+- Paneles de ventas, métricas operativas y analítica SaaS.
+- Envío del reporte de cierre de caja por correo.
+
+**Stack:** Next.js, React, TypeScript, Tailwind CSS, Supabase, PostgreSQL, Zustand, Recharts, Resend y Vercel.
+
+**Estado:** plataforma funcional en evolución. El código se mantiene privado mientras continúa su desarrollo.
+
+---
+
+### 🩺 Ronda — Asistente para visitas domiciliarias en Atención Primaria
+
+> **Prototipo en prueba.** Herramienta personal para asistir al profesional de salud durante visitas domiciliarias en Atención Primaria (APS), reduciendo la carga administrativa sin reemplazar el criterio clínico.
+
+Ronda acompaña al profesional **antes, durante y después** de una visita domiciliaria: prepara el resumen del paciente, permite registrar la atención en segundos —por voz o texto— y genera una nota de evolución estructurada lista para copiar al sistema de registro.
+
+**Problema que resuelve:** en Atención Primaria, gran parte del tiempo se destina a evoluciones manuales, registros duplicados, seguimientos y documentación. Ronda busca devolver ese tiempo: ordena, resume y prepara borradores, pero el profesional siempre revisa, corrige y aprueba.
+
+**Flujo:** preparación del paciente → registro guiado durante la visita → revisión profesional → nota estructurada → resumen para SAC.
 
 [Ver aplicación](https://ronda-yei.vercel.app/)
 
-> Proyecto en validación. La información de demostración debe ser ficticia y no corresponde a pacientes reales.
+<details>
+<summary><strong>Ver funcionalidades, privacidad y detalles técnicos</strong></summary>
+
+#### Funcionalidades
+
+- **Ficha de paciente** con nombres, apellidos, RUT, edad, contacto, dirección y antecedentes.
+- **Importación desde foto:** lectura mediante visión por IA del listado de pacientes por visitar, con revisión manual obligatoria antes de agregar.
+- **Registro rápido:** botones de estado —paciente o familiar presente, educación realizada y derivación— y captura de signos vitales.
+- **Alertas de signos vitales:** marca presión arterial, glicemia, saturación, frecuencia cardíaca y temperatura fuera de rango como orientación para que el profesional evalúe.
+- **Relato por voz o texto:** dictado mediante reconocimiento de voz del navegador o escritura manual para registrar con discreción.
+- **Nota de evolución estructurada:** genera un borrador con motivo, hallazgos, signos vitales, acciones y pendientes, siempre editable antes de guardar.
+- **Derivación por profesional:** permite elegir enfermera, médico, nutricionista, psicólogo/a, asistente social, TENS, dentista, kinesiólogo/a, matrona u otro destino y genera el seguimiento pendiente.
+- **Resumen listo para SAC:** produce un informe con identificación, listo para copiar, exportar a PDF o descargar como archivo `.txt`.
+- **Historial de visitas** por paciente.
+
+#### Privacidad y límites del prototipo
+
+La privacidad de los datos de salud se trató como una decisión de diseño consciente:
+
+- Los datos se guardan localmente en el navegador mediante `localStorage`, sin servidor central ni base de datos compartida.
+- Compartir el enlace no expone la información registrada: cada navegador comienza con la aplicación vacía.
+- La IA no reemplaza el criterio clínico. Solo organiza, resume, recuerda y propone borradores.
+- Una versión productiva o compartida requeriría autenticación, almacenamiento seguro, control de acceso, trazabilidad y cumplimiento de la **Ley 21.719** y la **Ley 20.584** en Chile.
+
+**Apto para pruebas personales con datos ficticios; no apto para usar datos reales de terceros hasta resolver el marco de cumplimiento.**
+
+#### Stack y funcionamiento
+
+- **Frontend:** HTML, CSS y JavaScript vanilla en un archivo autocontenido.
+- **Voz:** Web Speech API del navegador.
+- **IA opcional:** API de Anthropic para leer listados desde fotografías y mejorar notas.
+- **Modo local:** las notas estructuradas, el registro y la exportación funcionan sin IA.
+- **Despliegue:** Vercel con función serverless como proxy, evitando exponer la API key en el frontend.
+
+**Estado:** prototipo funcional en prueba en terreno. Los próximos pasos incluyen pautas estructuradas por tipo de visita y análisis del marco de cumplimiento para un eventual uso institucional.
+
+</details>
 
 ---
 
